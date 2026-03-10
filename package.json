@@ -1,0 +1,12 @@
+{
+    "name": "crm-pro",
+    "version": "1.0.0",
+    "description": "CRM Pro - Customer Relationship Management Application",
+    "scripts": {
+        "server": "json-server --watch db.json --port 3001 --static ./",
+        "start": "json-server --watch db.json --port 3001 --static ./"
+    },
+    "dependencies": {
+        "json-server": "^0.17.4"
+    }
+}

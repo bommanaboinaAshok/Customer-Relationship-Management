@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CRM Pro Dashboard - Manage your customers and deals">
+    <title>CRM Pro - Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i data-lucide="database"></i>
+                    </div>
+                    <span class="logo-text">CRM Pro</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <i data-lucide="panel-left-close"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Main</span>
+                    <a href="#" class="nav-item active" data-page="dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="contacts">
+                        <i data-lucide="users"></i>
+                        <span>Contacts</span>
+                        <span class="nav-badge" id="contacts-count">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="deals">
+                        <i data-lucide="briefcase"></i>
+                        <span>Deals</span>
+                        <span class="nav-badge" id="deals-count">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="activities">
+                        <i data-lucide="activity"></i>
+                        <span>Activities</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Analytics</span>
+                    <a href="#" class="nav-item" data-page="reports">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Reports</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="pipeline">
+                        <i data-lucide="git-branch"></i>
+                        <span>Pipeline</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item" id="logout-btn">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="global-search" placeholder="Search contacts, deals...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" title="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <button class="header-btn" title="Settings">
+                        <i data-lucide="settings"></i>
+                    </button>
+                    <div class="user-menu">
+                        <div class="avatar" id="user-avatar">A</div>
+                        <div class="user-info">
+                            <span class="user-name" id="user-name">Admin User</span>
+                            <span class="user-role" id="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard Page -->
+                <div class="page active" id="page-dashboard">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <p class="text-muted">Welcome back! Here's what's happening with your CRM.</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"
+                                style="background: linear-gradient(135deg, var(--primary-500), var(--primary-600));">
+                                <i data-lucide="users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-contacts">0</span>
+                                <span class="stat-label">Total Contacts</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <i data-lucide="trending-up"></i>
+                                <span>+12%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"
+                                style="background: linear-gradient(135deg, var(--accent-500), var(--accent-600));">
+                                <i data-lucide="briefcase"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-deals">0</span>
+                                <span class="stat-label">Open Deals</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <i data-lucide="trending-up"></i>
+                                <span>+5%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"
+                                style="background: linear-gradient(135deg, var(--success-500), hsl(142, 72%, 35%));">
+                                <i data-lucide="dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-revenue">$0</span>
+                                <span class="stat-label">Revenue</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <i data-lucide="trending-up"></i>
+                                <span>+23%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"
+                                style="background: linear-gradient(135deg, var(--warning-500), hsl(25, 92%, 50%));">
+                                <i data-lucide="target"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-conversion">0%</span>
+                                <span class="stat-label">Conversion Rate</span>
+                            </div>
+                            <div class="stat-trend down">
+                                <i data-lucide="trending-down"></i>
+                                <span>-2%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Pipeline Overview -->
+                        <div class="card pipeline-card">
+                            <div class="card-header flex-between">
+                                <h3>Pipeline Overview</h3>
+                                <span class="text-muted text-small" id="pipeline-value">$0 in pipeline</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="pipeline-stages" id="pipeline-stages">
+                                    <!-- Generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="card activity-card">
+                            <div class="card-header flex-between">
+                                <h3>Recent Activity</h3>
+                                <a href="#" class="text-small" data-page="activities">View all</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-list" id="activity-list">
+                                    <!-- Generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacts Page -->
+                <div class="page" id="page-contacts">
+                    <div class="page-header flex-between">
+                        <div>
+                            <h1>Contacts</h1>
+                            <p class="text-muted">Manage your customer contacts</p>
+                        </div>
+                        <button class="btn btn-primary" id="add-contact-btn">
+                            <i data-lucide="plus"></i>
+                            Add Contact
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="table" id="contacts-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Contact</th>
+                                            <th>Company</th>
+                                            <th>Email</th>
+                                            <th>Phone</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="contacts-tbody">
+                                        <!-- Generated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deals Page -->
+                <div class="page" id="page-deals">
+                    <div class="page-header flex-between">
+                        <div>
+                            <h1>Deals</h1>
+                            <p class="text-muted">Track your sales pipeline</p>
+                        </div>
+                        <button class="btn btn-primary" id="add-deal-btn">
+                            <i data-lucide="plus"></i>
+                            Add Deal
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table class="table" id="deals-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Deal</th>
+                                            <th>Contact</th>
+                                            <th>Value</th>
+                                            <th>Stage</th>
+                                            <th>Expected Close</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="deals-tbody">
+                                        <!-- Generated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activities Page -->
+                <div class="page" id="page-activities">
+                    <div class="page-header flex-between">
+                        <div>
+                            <h1>Activities</h1>
+                            <p class="text-muted">Track all your interactions</p>
+                        </div>
+                        <button class="btn btn-primary" id="add-activity-btn">
+                            <i data-lucide="plus"></i>
+                            Log Activity
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="activity-timeline" id="activities-timeline">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div class="page" id="page-reports">
+                    <div class="page-header">
+                        <h1>Reports</h1>
+                        <p class="text-muted">Analyze your CRM performance</p>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Revenue by Month</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-placeholder">
+                                    <i data-lucide="bar-chart-3"></i>
+                                    <p>Revenue chart visualization</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Deals by Stage</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-placeholder">
+                                    <i data-lucide="pie-chart"></i>
+                                    <p>Stage distribution chart</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pipeline Page -->
+                <div class="page" id="page-pipeline">
+                    <div class="page-header">
+                        <h1>Pipeline</h1>
+                        <p class="text-muted">Visual sales pipeline view</p>
+                    </div>
+
+                    <div class="kanban-board" id="kanban-board">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Template -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" id="modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

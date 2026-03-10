@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CRM Pro - Modern Customer Relationship Management System">
+  <title>CRM Pro - Login</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="index.css">
+  <style>
+    /* Login Page Specific Styles - Dark Purple Glassmorphism */
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      background: linear-gradient(135deg, hsl(270, 40%, 8%) 0%, hsl(280, 50%, 12%) 50%, hsl(260, 45%, 15%) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated background shapes */
+    .login-page::before,
+    .login-page::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.5;
+    }
+
+    .login-page::before {
+      width: 700px;
+      height: 700px;
+      background: linear-gradient(135deg, hsl(280, 70%, 40%), hsl(300, 70%, 50%));
+      top: -250px;
+      right: -150px;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .login-page::after {
+      width: 600px;
+      height: 600px;
+      background: linear-gradient(135deg, hsl(260, 80%, 35%), hsl(240, 70%, 40%));
+      bottom: -200px;
+      left: -150px;
+      animation: float 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      33% {
+        transform: translate(30px, -30px) rotate(5deg);
+      }
+
+      66% {
+        transform: translate(-20px, 20px) rotate(-5deg);
+      }
+    }
+
+    /* Left branding section */
+    .login-branding {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-16);
+      color: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-branding h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: var(--space-4);
+      line-height: 1.1;
+      text-shadow: 0 0 40px rgba(200, 100, 255, 0.5);
+    }
+
+    .login-branding p {
+      font-size: var(--font-size-xl);
+      opacity: 0.85;
+      max-width: 500px;
+      line-height: 1.7;
+      color: var(--neutral-200);
+    }
+
+    .brand-features {
+      margin-top: var(--space-10);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .brand-feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--font-size-lg);
+      color: var(--neutral-200);
+    }
+
+    .brand-feature i {
+      width: 24px;
+      height: 24px;
+      color: var(--accent-400);
+    }
+
+    /* Right login form section */
+    .login-form-container {
+      width: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8);
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(30, 20, 50, 0.8);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-10);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(138, 43, 226, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(138, 100, 200, 0.3);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: var(--space-8);
+    }
+
+    .login-logo {
+      width: 65px;
+      height: 65px;
+      background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-5);
+      box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5),
+        0 0 20px rgba(200, 100, 255, 0.3);
+    }
+
+    .login-logo i {
+      width: 34px;
+      height: 34px;
+      color: white;
+    }
+
+    .login-header h2 {
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      color: white;
+      margin-bottom: var(--space-2);
+    }
+
+    .login-header p {
+      color: var(--neutral-400);
+      font-size: var(--font-size-sm);
+      margin-bottom: 0;
+    }
+
+    .form-input-wrapper {
+      position: relative;
+    }
+
+    .form-input-wrapper i {
+      position: absolute;
+      left: var(--space-4);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      color: var(--neutral-400);
+      pointer-events: none;
+      transition: color var(--transition-fast);
+    }
+
+    .form-input-wrapper .form-input {
+      padding-left: var(--space-12);
+    }
+
+    .form-input-wrapper:focus-within i {
+      color: var(--primary-400);
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-6);
+      font-size: var(--font-size-sm);
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      cursor: pointer;
+      color: var(--neutral-300);
+    }
+
+    .checkbox-wrapper input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-500);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--primary-400);
+      font-weight: 500;
+    }
+
+    .forgot-link:hover {
+      color: var(--primary-300);
+      text-decoration: underline;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin: var(--space-6) 0;
+      color: var(--neutral-500);
+      font-size: var(--font-size-sm);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(138, 100, 200, 0.3);
+    }
+
+    .demo-credentials {
+      background: rgba(138, 43, 226, 0.15);
+      border: 1px solid rgba(138, 100, 200, 0.3);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      text-align: center;
+    }
+
+    .demo-credentials p {
+      margin: 0;
+      font-size: var(--font-size-sm);
+      color: var(--neutral-200);
+    }
+
+    .demo-credentials strong {
+      color: var(--primary-300);
+    }
+
+    .alert {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      margin-bottom: var(--space-4);
+      display: none;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.2);
+      color: hsl(0, 84%, 70%);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .alert.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .login-branding {
+        display: none;
+      }
+
+      .login-form-container {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-form-container {
+        padding: var(--space-4);
+      }
+
+      .login-card {
+        padding: var(--space-6);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-page">
+    <!-- Left Branding Section -->
+    <div class="login-branding">
+      <h1>CRM Pro</h1>
+      <p>Streamline your customer relationships with our powerful, intuitive CRM platform. Manage contacts, track deals,
+        and grow your business.</p>
+
+      <div class="brand-features">
+        <div class="brand-feature">
+          <i data-lucide="users"></i>
+          <span>Smart Contact Management</span>
+        </div>
+        <div class="brand-feature">
+          <i data-lucide="trending-up"></i>
+          <span>Visual Sales Pipeline</span>
+        </div>
+        <div class="brand-feature">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Real-time Analytics</span>
+        </div>
+        <div class="brand-feature">
+          <i data-lucide="shield-check"></i>
+          <span>Secure & Reliable</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Login Form Section -->
+    <div class="login-form-container">
+      <div class="login-card animate-fadeIn">
+        <div class="login-header">
+          <div class="login-logo">
+            <i data-lucide="database"></i>
+          </div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to access your dashboard</p>
+        </div>
+
+        <div id="alert-container" class="alert alert-error" role="alert">
+          <span id="alert-message">Invalid credentials</span>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <div class="form-input-wrapper">
+              <i data-lucide="user"></i>
+              <input type="text" id="username" name="username" class="form-input" placeholder="Enter your username"
+                autocomplete="username" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="form-input-wrapper">
+              <i data-lucide="lock"></i>
+              <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password"
+                autocomplete="current-password" required>
+            </div>
+          </div>
+
+          <div class="remember-row">
+            <label class="checkbox-wrapper">
+              <input type="checkbox" id="remember" name="remember">
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" id="login-btn" class="btn btn-primary btn-block btn-lg">
+            <span id="btn-text">Sign In</span>
+            <span id="btn-spinner" class="spinner hidden"></span>
+          </button>
+        </form>
+
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>

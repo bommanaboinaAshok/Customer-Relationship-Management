@@ -1,0 +1,250 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin123",
+      "name": "Admin User",
+      "role": "Administrator"
+    },
+    {
+      "id": "2",
+      "username": "user",
+      "password": "user123",
+      "name": "John Smith",
+      "role": "Sales Manager"
+    },
+    {
+      "id": "3",
+      "username": "sarah",
+      "password": "sarah123",
+      "name": "Sarah Johnson",
+      "role": "Account Executive"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "1",
+      "firstName": "Emily",
+      "lastName": "Davis",
+      "email": "emily.davis@techcorp.com",
+      "phone": "+1 (555) 123-4567",
+      "company": "TechCorp Inc.",
+      "position": "CTO",
+      "status": "active",
+      "avatar": null,
+      "createdAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": "2",
+      "firstName": "Michael",
+      "lastName": "Chen",
+      "email": "michael.chen@innovate.io",
+      "phone": "+1 (555) 234-5678",
+      "company": "Innovate.io",
+      "position": "Product Manager",
+      "status": "active",
+      "avatar": null,
+      "createdAt": "2024-01-18T14:20:00Z"
+    },
+    {
+      "id": "3",
+      "firstName": "Sarah",
+      "lastName": "Williams",
+      "email": "sarah.w@globalserv.com",
+      "phone": "+1 (555) 345-6789",
+      "company": "Global Services",
+      "position": "VP of Sales",
+      "status": "active",
+      "avatar": null,
+      "createdAt": "2024-02-01T09:00:00Z"
+    },
+    {
+      "id": "4",
+      "firstName": "James",
+      "lastName": "Rodriguez",
+      "email": "j.rodriguez@startupx.co",
+      "phone": "+1 (555) 456-7890",
+      "company": "StartupX",
+      "position": "CEO",
+      "status": "lead",
+      "avatar": null,
+      "createdAt": "2024-02-05T11:45:00Z"
+    },
+    {
+      "id": "5",
+      "firstName": "Amanda",
+      "lastName": "Foster",
+      "email": "amanda.foster@nexgen.tech",
+      "phone": "+1 (555) 567-8901",
+      "company": "NexGen Tech",
+      "position": "Director of Operations",
+      "status": "active",
+      "avatar": null,
+      "createdAt": "2024-02-10T16:30:00Z"
+    },
+    {
+      "id": "6",
+      "firstName": "David",
+      "lastName": "Park",
+      "email": "d.park@cloudwave.io",
+      "phone": "+1 (555) 678-9012",
+      "company": "CloudWave",
+      "position": "Engineering Lead",
+      "status": "inactive",
+      "avatar": null,
+      "createdAt": "2024-02-12T08:15:00Z"
+    },
+    {
+      "firstName": "Mohan",
+      "lastName": "Sir",
+      "email": "mohan@gmail.com",
+      "phone": "7894561230",
+      "company": "Google",
+      "position": "CEO",
+      "status": "active",
+      "id": "1771495026232",
+      "createdAt": "2026-02-19T09:57:06.233Z"
+    }
+  ],
+  "deals": [
+    {
+      "id": "1",
+      "title": "Enterprise License - TechCorp",
+      "contactId": "1",
+      "value": 75000,
+      "stage": "proposal",
+      "probability": 70,
+      "createdAt": "2024-01-20T10:00:00Z",
+      "expectedClose": "2024-03-15"
+    },
+    {
+      "id": "2",
+      "title": "Consulting Package - Innovate.io",
+      "contactId": "2",
+      "value": 25000,
+      "stage": "qualified",
+      "probability": 50,
+      "createdAt": "2024-01-25T14:00:00Z",
+      "expectedClose": "2024-04-01"
+    },
+    {
+      "id": "3",
+      "title": "Annual Support - Global Services",
+      "contactId": "3",
+      "value": 120000,
+      "stage": "closed-won",
+      "probability": 100,
+      "createdAt": "2024-02-01T09:30:00Z",
+      "expectedClose": "2024-02-28"
+    },
+    {
+      "id": "4",
+      "title": "Pilot Program - StartupX",
+      "contactId": "4",
+      "value": 15000,
+      "stage": "lead",
+      "probability": 20,
+      "createdAt": "2024-02-08T11:00:00Z",
+      "expectedClose": "2024-05-01"
+    },
+    {
+      "id": "5",
+      "title": "Platform Integration - NexGen",
+      "contactId": "5",
+      "value": 45000,
+      "stage": "proposal",
+      "probability": 65,
+      "createdAt": "2024-02-12T15:00:00Z",
+      "expectedClose": "2024-03-30"
+    },
+    {
+      "id": "6",
+      "title": "Cloud Migration - CloudWave",
+      "contactId": "6",
+      "value": 85000,
+      "stage": "closed-lost",
+      "probability": 0,
+      "createdAt": "2024-02-15T10:00:00Z",
+      "expectedClose": "2024-03-01"
+    },
+    {
+      "title": "Enterprise License - TechCorp",
+      "contactId": "1",
+      "value": 55555,
+      "stage": "qualified",
+      "probability": 50,
+      "expectedClose": "",
+      "id": "1770629004300",
+      "createdAt": "2026-02-09T09:23:24.300Z"
+    },
+    {
+      "title": "Tcs",
+      "contactId": "5",
+      "value": 500,
+      "stage": "closed-won",
+      "probability": 50,
+      "expectedClose": "2026-02-03",
+      "id": "1771484670860",
+      "createdAt": "2026-02-19T07:04:30.860Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "1",
+      "type": "call",
+      "contactId": "1",
+      "description": "Initial discovery call - discussed requirements",
+      "createdAt": "2024-02-08T14:30:00Z",
+      "duration": 45
+    },
+    {
+      "id": "2",
+      "type": "email",
+      "contactId": "2",
+      "description": "Sent proposal document and pricing details",
+      "createdAt": "2024-02-08T16:00:00Z",
+      "duration": null
+    },
+    {
+      "id": "3",
+      "type": "meeting",
+      "contactId": "3",
+      "description": "Contract signing meeting - deal closed!",
+      "createdAt": "2024-02-09T10:00:00Z",
+      "duration": 60
+    },
+    {
+      "id": "4",
+      "type": "call",
+      "contactId": "4",
+      "description": "Follow-up call - scheduling demo",
+      "createdAt": "2024-02-09T11:30:00Z",
+      "duration": 20
+    },
+    {
+      "id": "5",
+      "type": "email",
+      "contactId": "5",
+      "description": "Shared case studies and testimonials",
+      "createdAt": "2024-02-09T13:00:00Z",
+      "duration": null
+    },
+    {
+      "id": "6",
+      "type": "note",
+      "contactId": "1",
+      "description": "Need to prepare custom demo for technical team",
+      "createdAt": "2024-02-09T14:00:00Z",
+      "duration": null
+    },
+    {
+      "type": "call",
+      "contactId": "1",
+      "description": "npm",
+      "duration": 5,
+      "id": "1770628911892",
+      "createdAt": "2026-02-09T09:21:51.892Z"
+    }
+  ]
+}
